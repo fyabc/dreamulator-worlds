@@ -1,0 +1,538 @@
+# Nacrea 恒星系统 — 6 行星 + 3 卫星 + 3 矮行星（Aegis 系统 + 墟带）
+# 行星层：Aegis : Boreal : Glacis = 1:2:4 周期通约链（共振邻接，β 安静长期模态，
+#   10 Myr 验证；e 带狂野呼吸 = 链内禀，历元值仅为快照）
+# 卫星层：Nacrea（宜居内卫，恒星季节角 ~19.9° 波动带）+ 双单体逆行捕获卫韵珠/守珠（FJ 近平衡族，
+#   长期摄动维持 Nacrea 受迫偏心率，见 design-notes/0009）
+# 墟带：Glacis 之外 1.3–3.1 AU 碎片带（柯伊伯带类比，主带 1.4–2.7 AU）+ 外散射盘 +
+#   奥尔特云；三颗已命名矮行星（璞/皚/赭）；Sentinel 特洛伊「伴行营」
+# 质量+金属量为自变量（混合输入模式）：L = 引擎 MLR+Z 修正值、T = 作者光谱钉值
+# （阈值内，静默通过）、R 由 SB 从 (L,T) 导出——引擎一致性校验全链静默通过
+name: "Nacrea System"
+reference_epoch:
+  label: J0
+
+description: |
+  系统形成史（基于 Izidoro et al. 2017 共振链迁移理论，五阶段演化）：
+
+  阶段 1 — 核吸积期 (0–5 Myr)
+  - 水雪线 (~0.89 AU) 外侧冰质星子快速吸积，形成 ~10 M⊕ 固态核心
+  - 触发失控气体吸积，3–5 Myr 内增长至 1.6 M_J (Aegis)
+  - 雪线内侧仅形成 0.1–1.0 M⊕ 岩石胚胎，未达气态吸积临界质量
+
+  阶段 2 — II 型迁移与共振捕获 (5–10 Myr)
+  - Aegis 与原行星盘交换角动量，从 ~1 AU 内迁至宜居带内侧半区 (~0.365 AU；
+    内缘 0.356、中心 0.486——S_eff 0.922，1D RG 阈下 4.8%；3D GCM 内缘对
+    慢自转行星更深 1.5-2×，实际余量更大，湿温室渐进失水为真实约束）
+  - 外缘两颗胚胎被"牧羊犬效应"推动，发生会聚迁移
+  - 穿过 2:1 / 4:1 共振后周期比锁定 → Aegis : Boreal : Glacis = 1:2:4 周期通约链
+    （共振邻接：盘消散后链落入 β 安静长期模态——φ_L 循环、无相位锁定，
+    链行星 e 带内禀狂野呼吸（Boreal 0.003–0.11、Glacis 0.005–0.14），
+    Aegis e 带 0.065–0.081、振幅呼吸周期 ~2.85 kyr；10 Myr N 体实测有界
+    ——重标定后待重认证）
+  - 迁移扫清 0.05–0.21 AU 区间所有原始胚胎
+
+  阶段 3 — 盘消散后碎片重组 (10–200 Myr)
+  - 气体盘消散后，Aegis 轨道内侧残余星子缓慢吸积，重组为两颗小岩石行星 (Ember, Crucible)
+  - Glacis 之外的星子盘保留为「墟带」前身（1.3–3.1 AU）；一颗散射体被弹射至
+    远轨道 (Sentinel, e=0.18, i=7°)
+
+  阶段 4 — 晚期散射期与外卫捕获 (~0.5 Gyr，本系统的「晚期重轰炸」)
+  - 内行星被恒星潮汐锁定
+  - Nacrea 在 Aegis 子盘中形成并缓慢外迁至 ~723,300 km（潮汐演化；外迁速率由
+    Aegis k₂/Q=7e-8 设定，与 Nacrea 自身 Q 无关）
+  - 一次动力学重组事件把大量冰质星子送过内系：部分被 Aegis/Glacis 逆行捕获
+    （韵珠 Cadence、守珠 Vigil、霰星逆石星 Rogue 同代同机制）；部分入外散射盘
+    与奥尔特云；墟带内缘被侵蚀雕塑，Sentinel 共振雕刻其外缘
+  - 韵珠/守珠的长期摄动 + 恒星四极矩共同维持 Nacrea 的受迫偏心率（否则潮汐阻尼
+    将在 ~Myr 尺度抹平），驱动潮汐加热 → 板块构造与碳-硅酸盐循环
+  - 系统进入当前稳定态
+
+  阶段 5 — 当前纪元 (5.9 Gyr)
+  - 墟带持续碰撞研磨供给尘埃（f_dust≈3e-8，黄道面 16° 宽「墟带光」幽带）；
+    偶发矮行星级碰撞 = 「墟带觉醒」增亮事件（百年尺度，当前处于基线期）
+  - 彗星双族：短周期（Aegis 族，散射盘供给）与长周期（奥尔特，银河潮汐调制）
+
+  纪元约定：天文目录以 J0 为历元，采用 t₁=37.905 yr 的轨道快照。
+  守珠三角（Ω/ω/M）为重抽重采样值。现行认证 = 26-10-11 定版（500 kyr
+  coupled_ctl 长积分，双珠全程存活；审计与豁免裁决见 design-notes/0009 §2，
+  对外正典 = 双珠与文明长期相伴）。潮汐耗散与永久形状取 0014 定案
+  （CTL 参考时滞 0.45 倍、J₂ = 0.0008），潮汐热流的长期统计与当代历元见 0014 §2。
+  路线 1 重标定采年长锁定（a ×1.0328 配 M* 0.65 → P 精确还原 99.8 d），本节
+  历法与相位数字全部保持原值：φ=ϖ_A−Ω_N=82.7° → perihelion_day≈22.9 d，
+  近日点领先北夏至 ~2.0 d（配大陆 ~25 d 热滞后，增温峰与盛夏重合）。
+  ϖ_A 循环周期 ~50 yr、Nacrea 节点（=其自转轴）进动 ~10 yr → 近日点-季节相位
+  以 ~13 yr 周期走完全循环（「近日点大年」——行星际岁差，一代人可见）。
+  恒星第三体项 ×0.9999 → 认证时序数字近乎精确继承（确认跑见 orbits 横幅）。
+
+stars:
+  - id: star_ignis
+    name: "烬星 · Ignis"
+    spectral_class: K6           # 名义光谱型：M=0.65 对应 K6/K7、T_eff=4365 对应 K5/K6 界，取 K6
+    luminosity_class: V
+    mass: 0.65                 # M☉ 自变量（三输入；L = 引擎 MLR+Z 值，T = 作者光谱钉值）
+    luminosity: 0.1227        # L☉ 自变量；光照 0.92×地球（S_eff=0.922 @ a_Aegis=0.3648 AU）
+    temperature: 4365.0        # K — 作者钉值（较 SB 自然值 4386 低 0.5%，阈值内静默；光谱
+                               # 钉在 GCM 定标点上，贫金属效应较 Z=0 抬 +1.7%）；<0.75 μm
+                               # 份额 ≈0.33（K 星 NIR 高层吸收削弱地表温室，光谱蓝移 =
+                               # 温室效率红利）；GCM 光谱分割用此值
+    metallicity: -0.19         # [Fe/H] — 贫金属厚盘老 K 矮星（5.9 Gyr 龄典型）；引擎 Z 修正
+                               # （Eker 2018：L∝Z^-0.1、R∝Z^+0.05）→ 同质量更热更亮
+    age_gyr: 5.90
+    position:
+      x: 0.0
+      y: 0.0
+      z: 0.0
+
+orbits:
+  # 年长锁定的辐照参数依据见 design-notes/0022-insolation-recalibration.md。
+  # 日心轨道全表 a ×1.0328064——**年长锁定**：Aegis 0.3648 AU 在 M*=0.65 下精确
+  # 还原 P=99.8 d，历法/季节/纪元叙事全部保持原值；共振链通约比严格保持；
+  # 卫星系轨道（parent=行星）不动。恒星第三体项 M*/a³ ×0.9999、Aegis Hill 半径
+  # ×1.0001、拉普拉斯半径 ×0.999——参数一阶不变，但强混沌系统重认证 = 全新
+  # 抽签（初确认跑热流超带 → 触发重采样，过程见 0009 附录 §10）。**现行认证
+  # = 26-10-11 定版**（作者裁决）：500 kyr coupled_ctl 长积分，双珠全程存活
+  # （韵珠–守珠实际最小距离 408,239 km）；审计、豁免与命名规则见
+  # design-notes/0009 §2。潮汐参数取 0014 定案（CTL 0.45 倍、J₂ 0.0008）。认证工具 = packages/
+  # experiment-server（旧 rebound_nbody 算子链退役，勿再引用其认证数字）。
+  # 未积分天体（Ember/Crucible/Sentinel/小卫）= 旧历元根数按开普勒解析推进 t₁。
+  # 矮行星角度按散布规则（距 90° 整数倍 <10° 重抽），轨道经 300 kyr 稳定性验证。
+  # ---- 内行星（Aegis 迁移后残余碎片重组） ----
+  - body_id: planet_ember
+    parent_id: star_ignis
+    semi_major_axis_au: 0.0515   # 26-10-26 内对间距修复 +8.4%（随系统历次外扩恢复比例；
+                                 # 避开与 Crucible 的 3:1 共振 5.9%；作者裁决）
+    eccentricity: 0.005           # 5.9 Gyr 恒星潮汐圆化残余（TRAPPIST-1b 类比）
+    inclination_deg: 0.8          # 内残余吸积的小互倾角（水星 7° 同类，缩放版）
+    longitude_ascending_node_deg: 324.9
+    argument_of_periapsis_deg: 0.0   # e=0.005 近圆，近点无定义
+    mean_anomaly_epoch_deg: 180.030705
+    epoch_year: 0.0
+
+  - body_id: planet_crucible
+    parent_id: star_ignis
+    semi_major_axis_au: 0.1113   # 26-10-26 内对间距修复 +10%（对 Aegis 系统扰动进一步
+                                 # 减小，NBOUND 实验全部沿用；作者裁决）
+    eccentricity: 0.010           # 距恒星较远，恒星潮汐圆化效率低于 Ember
+    inclination_deg: 0.4
+    longitude_ascending_node_deg: 157.3
+    argument_of_periapsis_deg: 0.0   # e=0.010 近圆，近点无定义
+    mean_anomaly_epoch_deg: 212.298187
+    epoch_year: 0.0
+
+  # ---- 气态巨行星（宜居带，β 安静长期模态） ----
+  # e=0.0679 为历元快照；β+ 安静模态带 0.065–0.081（振幅呼吸 ~2.85 kyr，
+  # 10 Myr 有界验证；10-07 定版 30 kyr 认证当代段 rms 0.065 / p95 0.082）。
+  # 距离季 = 通量摆幅 ±14%（近日点 ~22.9 d，领先北夏至 ~2.0 d）。
+  # 狂野模态（ϖ₀≈90° 初值族）8.4 kyr 即死且热流 ×2.5——禁止「优化」回该扇区。
+  - body_id: planet_aegis
+    parent_id: star_ignis
+    semi_major_axis_au: 0.3648000000
+    eccentricity: 0.06786252      # β+ 安静模态历元值（带 0.065–0.081）
+    inclination_deg: 0.025812
+    longitude_ascending_node_deg: 131.099119
+    argument_of_periapsis_deg: 88.993305  # ϖ_A=220.1°；循环周期 ~50 yr（近日点大年 ~13 yr 见文件头）
+    mean_anomaly_epoch_deg: 47.539366
+    epoch_year: 0.0
+
+  # ---- 共振链（会聚迁移捕获，1:2:4 周期通约；e 为快照，链内禀呼吸见下） ----
+  - body_id: planet_boreal
+    parent_id: star_ignis
+    semi_major_axis_au: 0.5776538
+    eccentricity: 0.04614538      # 快照；β+ 带 0.003–0.11（链内禀呼吸，百年尺度）
+    inclination_deg: 0.00838
+    longitude_ascending_node_deg: 251.335687
+    argument_of_periapsis_deg: 232.272881
+    mean_anomaly_epoch_deg: 298.081383
+    epoch_year: 0.0
+
+  - body_id: planet_glacis
+    parent_id: star_ignis
+    semi_major_axis_au: 0.9295924
+    eccentricity: 0.0442664       # 快照；β+ 带 0.005–0.14（墟带内缘的雕刻者）
+    inclination_deg: 0.001616
+    longitude_ascending_node_deg: 267.063883
+    argument_of_periapsis_deg: 123.652606
+    mean_anomaly_epoch_deg: 45.95449
+    epoch_year: 0.0
+
+  # ---- 远轨道散射体（Aegis 迁移弹射遗孤；墟带外缘雕刻者） ----
+  - body_id: planet_sentinel
+    parent_id: star_ignis
+    semi_major_axis_au: 3.8008    # 判决：恰位——共振（2:1@2.40、3:2@2.89）
+    # 雕刻墟带外缘而不消毒主带；与 Glacis 相距 35.7 互希尔半径（动力学解耦）
+    eccentricity: 0.18            # 高偏心率 — 散射弹射的直接证据
+    inclination_deg: 7.0          # 高倾角 — 散射弹射的直接证据
+    longitude_ascending_node_deg: 326.0
+    argument_of_periapsis_deg: 280.3
+    mean_anomaly_epoch_deg: 160.781931
+    epoch_year: 0.0
+
+  # ---- 墟带矮行星（柯伊伯带类比；0.3 Myr 带扫描 + 300 kyr 单体稳定性双验证） ----
+  - body_id: dwarf_relic
+    parent_id: star_ignis
+    semi_major_axis_au: 1.5697    # 主带锚：G 2:1@1.46 与 G 5:2@1.70 之间的干净窗
+    eccentricity: 0.08            # 300 kyr 带 0.034–0.097（热带群成员）
+    inclination_deg: 7.0
+    longitude_ascending_node_deg: 58.2
+    argument_of_periapsis_deg: 201.7
+    mean_anomaly_epoch_deg: 112.4
+    epoch_year: 0.0
+
+  - body_id: dwarf_rime
+    parent_id: star_ignis
+    semi_major_axis_au: 6.7133    # 外散射盘/脱离过渡；q=4.70 略出 Sentinel 远日 4.48
+    eccentricity: 0.30            # 300 kyr 带 0.199–0.339（q_min 4.52 = 暂现种群，Gyr 级寿命但缓慢加工中）
+    inclination_deg: 14.0
+    longitude_ascending_node_deg: 291.3
+    argument_of_periapsis_deg: 103.6
+    mean_anomaly_epoch_deg: 305.8
+    epoch_year: 0.0
+
+  - body_id: dwarf_russet
+    parent_id: star_ignis
+    semi_major_axis_au: 12.9101   # 深外缘；远日点 20.7 AU（36 K，N₂/CH₄ 霜稳定）
+    eccentricity: 0.60            # 300 kyr 带 0.571–0.647（q_min 4.36，同暂现种群注记）
+    inclination_deg: 15.0
+    longitude_ascending_node_deg: 142.6
+    argument_of_periapsis_deg: 259.4
+    mean_anomaly_epoch_deg: 77.2
+    epoch_year: 0.0
+
+  # ---- 宜居卫星：Nacrea（珠母星；认证实现——勿改任何字段，见文件头红线） ----
+  # 基准面 = 日心黄道系。Nacrea 在 1.45 r_L 外侧，平衡面为拉普拉斯面近旁。
+  # 26-10-11 定版主窗带：i 18.6–20.6°（p5–p95），季节角保存带 17.55–22.05°、
+  # 时权均 19.85° = 气候层有效倾角（planets.yaml axial_tilt_deg；波动时标
+  # ≫ 气候响应时间，季节学等效于时权均 + 波动带登记）。历元值 13.6° = 旧认证
+  # 纪元快照（根数未动）。
+  - body_id: satellite_nacrea
+    parent_id: planet_aegis
+    semi_major_axis_au: 0.0048348095   # ~723,300 km
+    eccentricity: 0.0024175            # 历元值；定版主窗带 0.0008–0.0045 见 0009 §3
+    inclination_deg: 13.637092
+    longitude_ascending_node_deg: 137.41468
+    argument_of_periapsis_deg: 247.930961
+    mean_anomaly_epoch_deg: 97.912075
+    epoch_year: 0.0
+
+  # ---- 逆行捕获卫：Cadence（韵珠，早期捕获 ~0.5 Gyr，Sentinel 散射期） ----
+  # FJ 近平衡族：初值 i_ecl=167.2°/Ω=180°（逆行拉普拉斯平衡近旁；现行 Aegis 倾角 44.84° 下平衡带以定版实测为准），
+  # 历元态 = 轨迹 t₁ 状态。叙事：不是「赤道化石」，是绕逆行拉普拉斯面的有界进动
+  # （i_ecl 为准不变量，i_eq 锥摆；10-07 定版认证当代段带 i_ecl 166.2–174.5°、
+  # i_eq 150.0–175.3°）。e 带（当代段 p5–p95）0.009–0.072，火山活动总体温和。
+  # 长期动力学审计与豁免裁决仅见 design-notes/0009 §2（对外正典 = 双珠长期相伴）。
+  # ⚠ 认证实现要素：改动任何字段前必须重跑认证（文件头命令）。
+  - body_id: satellite_cadence
+    parent_id: planet_aegis
+    semi_major_axis_au: 0.0078845945   # ~1,179,500 km ≈ 0.252 r_H；P≈6.54 d
+    eccentricity: 0.01675059
+    inclination_deg: 168.821896
+    longitude_ascending_node_deg: 290.545652
+    argument_of_periapsis_deg: 117.95592
+    mean_anomaly_epoch_deg: 164.805827
+    epoch_year: 0.0
+
+  # ---- 逆行捕获卫：Vigil（守珠，Charon 级，早期捕获；内迁 1800k 标称构型） ----
+  # a≈1,747,000 km（历元 osculating；标称 1800k = 0.37 r_H）：内迁削弱恒星潮汐
+  # e 泵浦、延寿并改善热流（Stage A/B/D 93 票矩阵结论）。三角 Ω/ω/M = 10-07
+  # 定版重采样值（路线 1 强混沌重抽，2026-10-07 作者裁决「定版抽签 + 叙事豁免」；
+  # 相位 6 + 韵珠扰动 9 抽系综无热流带内更优构型）。30 kyr 认证：e 带（当代段
+  # p5–p95）0.099–0.228 → Hut 伪同步自转中值 ~10.2 d（随 e 带 9.0–11.1 d 呼吸）；
+  # a/r_H ≤ 0.453（守卫 0.49）认证全窗有界存活（长期动力学审计见 design-notes/0009 §2）。
+  - body_id: satellite_vigil
+    parent_id: planet_aegis
+    semi_major_axis_au: 0.0116769194
+    eccentricity: 0.11903554
+    inclination_deg: 170.079498
+    longitude_ascending_node_deg: 178.12836
+    argument_of_periapsis_deg: 242.650103
+    mean_anomaly_epoch_deg: 330.18051
+    epoch_year: 0.0
+
+  # ---- Aegis 内侧微卫（牧羊犬双卫）— Zone 1 光环区（环缘看守者）----
+  # 正典定位（satellite_architecture.md 分区表）：Zone 1 = 潮汐撕碎胚胎的光环与
+  # 牧羊犬区，Zone 2（约 207k–700k km）= Nacrea 扫雪清出的死寂真空——双卫属 Zone 1。
+  # 环区边界 = 流体洛希极限 2.456·R_p·(ρ_p/ρ_s)^1/3，取温冰屑 ρ_s ≈ 1.2 g/cm³
+  # （ρ_p = 1.99）→ ≈207,500 km；牧羊犬本体为固体洛希（~84k km）外的强度束缚单体。
+  # 物理约束：质量 ~3–7e-11 M⊕（点质量级别，不进 REBOUND 主链 _SATS）；与 Nacrea
+  # 间距 Δa = 7.9 / 8.3 r_H(Nacrea ≈ 66,800 km)，远超 Gladman 稳定间隙（清扫不触及），
+  # 且远低于出生轨道 ≈657,500 km（外迁 10% 的扫掠带从未越过）。周期比 6.96 / 9.07，
+  # 脱离低阶共振。倾角近 Aegis 赤道（真赤道方位未定）±2.5°——刻意超出引擎自转轴
+  # 推导的 ±2° 触发线，方位不派生，认证与主链零改动。
+  - body_id: satellite_grit
+    parent_id: planet_aegis
+    semi_major_axis_au: 0.00132756  # ~198,600 km（环缘外侧看守），P≈0.451 d
+    eccentricity: 0.01
+    inclination_deg: 42.4
+    longitude_ascending_node_deg: 137.4
+    argument_of_periapsis_deg: 45.0
+    mean_anomaly_epoch_deg: 20.0
+    epoch_year: 0.0
+  - body_id: satellite_glint
+    parent_id: planet_aegis
+    semi_major_axis_au: 0.00111165  # ~166,300 km（内圈结构），P≈0.346 d
+    eccentricity: 0.008
+    inclination_deg: 47.2
+    longitude_ascending_node_deg: 137.4
+    argument_of_periapsis_deg: 200.0
+    mean_anomaly_epoch_deg: 310.0
+    epoch_year: 0.0
+
+  # ---- Crucible 捕获小卫星（火卫一类比） ----
+  - body_id: satellite_cinder
+    parent_id: planet_crucible
+    semi_major_axis_au: 0.000114  # 17,000 km（2.8 R_C），P≈0.27 d
+    eccentricity: 0.02
+    inclination_deg: 1.5          # 近赤道捕获（Crucible 倾角 0 → 赤道面≈黄道面）
+    longitude_ascending_node_deg: 242.8
+    argument_of_periapsis_deg: 322.8
+    mean_anomaly_epoch_deg: 164.449246
+    epoch_year: 0.0
+
+  # ---- Boreal 卫星链（3 颗冰质规则卫星；非共振宽间距，判决见 design-notes/0004） ----
+  - body_id: satellite_frostine
+    parent_id: planet_boreal
+    semi_major_axis_au: 0.002569  # 384,000 km（6.3 R_B），P≈2.17 d；F:U 周期比 1.80（脱调）
+    eccentricity: 0.001
+    inclination_deg: 2.0          # 规则卫星，贴 Boreal 赤道面（倾角 2°）
+    longitude_ascending_node_deg: 11.5   # Boreal 赤道交点（三卫共享）
+    argument_of_periapsis_deg: 0.0   # 近圆，近点无定义
+    mean_anomaly_epoch_deg: 55.174454
+    epoch_year: 0.0
+
+  # ---- Umbra = 潜在宜居冰卫星（半径 0.75 R⊕，作者裁决 2026-10-08 定尺寸，
+  #   解耦构型认证见 design-notes/0004）：非共振受迫地板 e≈0.002–0.004
+  #   （恒星四极矩 + 伴星世俗），潮汐加热 ~0.02–0.13 W/m²（冰壳口径
+  #   k₂/Q=2.5e-3；唯一计算项）+ 放射性 ~6.5 mW/m²（量级估算：岩石份额
+  #   × 5.9 Gyr 硅酸盐产热率标定，±2×）+ 分异/吸积余热 ~10 mW/m²（冷却
+  #   时标量级估算）→ 总热流 ~35–80 mW/m²：厚冰壳下海洋长期维持、弱冰火山——温和潮汐暖冰月。
+  #   WHFast 2 Myr × 四初相全绿。
+  - body_id: satellite_umbra
+    parent_id: planet_boreal
+    semi_major_axis_au: 0.00380   # 569,000 km（9.4 R_B = 0.121 r_H，4.7× 洛希），P≈3.9 d
+    eccentricity: 0.003           # 受迫地板（历元值；带 0.001–0.004，随 Boreal β+ 呼吸）
+    inclination_deg: 2.0
+    longitude_ascending_node_deg: 11.5   # Boreal 赤道交点（三卫共享）
+    argument_of_periapsis_deg: 0.0
+    mean_anomaly_epoch_deg: 84.343246
+    epoch_year: 0.0
+
+  - body_id: satellite_sleet
+    parent_id: planet_boreal
+    semi_major_axis_au: 0.007093  # 1,061,000 km（17.5 R_B），P≈10.0 d；U:S 周期比 2.55（脱调，避 5:2）
+    eccentricity: 0.003
+    inclination_deg: 2.5
+    longitude_ascending_node_deg: 11.5   # Boreal 赤道交点（三卫共享）
+    argument_of_periapsis_deg: 0.0
+    mean_anomaly_epoch_deg: 156.013785
+    epoch_year: 0.0
+
+  # ---- Glacis 卫星 — 规则内卫星 + 逆行捕获卫 ----
+  # 注：Glacis 特洛伊不稳定（0.3 Myr 数值判决 1/24，共振链行星无特洛伊）；
+  # Rogue 在 Glacis e 呼吸峰值（0.14）期的剥离风险登记于 0009 附录待评估。
+  - body_id: satellite_shard
+    parent_id: planet_glacis
+    semi_major_axis_au: 0.00165   # 247,000 km（10 R_G），P≈3.4 d
+    eccentricity: 0.01
+    inclination_deg: 5.0          # 规则卫星 = 贴 Glacis 赤道面（倾角 5°）
+    longitude_ascending_node_deg: 20.3   # Glacis 赤道交点
+    argument_of_periapsis_deg: 0.0   # 近圆，近点无定义
+    mean_anomaly_epoch_deg: 238.072956
+    epoch_year: 0.0
+
+  - body_id: satellite_rogue
+    parent_id: planet_glacis
+    semi_major_axis_au: 0.00496   # 742,000 km（30 R_G），P≈17.8 d
+    eccentricity: 0.30            # 轨道扁（捕获）
+    inclination_deg: 157.0        # 逆行
+    longitude_ascending_node_deg: 32.2   # 捕获随机化 Ω/ω/M
+    argument_of_periapsis_deg: 10.4
+    mean_anomaly_epoch_deg: 64.3187
+    epoch_year: 0.0
+
+  # ---- Sentinel 不规则捕获群（散射遗孤） ----
+  # 注：Sentinel 特洛伊「伴行营」数值稳定（23/24，0.3 Myr）——太阳系无类比的
+  # 新种群；未单列天体，群体存在记于墟带 design-note，个体魁首命名留待后续。
+  - body_id: satellite_vagrant
+    parent_id: planet_sentinel
+    semi_major_axis_au: 0.00307   # 459,000 km（30 R_S）
+    eccentricity: 0.15
+    inclination_deg: 28.0         # 不规则（顺行）
+    longitude_ascending_node_deg: 164.1   # 不规则群随机面
+    argument_of_periapsis_deg: 75.0
+    mean_anomaly_epoch_deg: 164.573225
+    epoch_year: 0.0
+
+  - body_id: satellite_guest
+    parent_id: planet_sentinel
+    semi_major_axis_au: 0.00511   # 764,000 km（50 R_S）
+    eccentricity: 0.30
+    inclination_deg: 151.0        # 逆行不规则（~29° 逆行）
+    longitude_ascending_node_deg: 65.7   # 不规则群随机面
+    argument_of_periapsis_deg: 51.8
+    mean_anomaly_epoch_deg: 28.745365
+    epoch_year: 0.0
+
+bodies:
+  # ---- 行星 I：焦星 ----
+  - id: planet_ember
+    name: "焦星 · Ember"
+    body_type: "planet"
+    description:
+      surface: "被剥夺大部分地幔的铁核残骸（ρ=7.8 g/cm³），昼侧灼热裸露岩石（380-504°C），铅锌矿脉半熔融；夜侧凝固金属霜，无大气"
+
+  # ---- 行星 II：鼎星 ----
+  - id: planet_crucible
+    name: "鼎星 · Crucible"
+    body_type: "planet"
+    description:
+      surface: "90 bar CO₂ 超临界温室大气，表面 ~620 K，玄武岩平原与硫磺湖泊"
+
+  # ---- 行星 III：神盾（气态巨行星） ----
+  - id: planet_aegis
+    name: "巨神星 · Aegis"
+    body_type: "planet"
+    j2: 0.04                      # 归一化四极矩（26-10-11 定版快自转成熟态；旋转流体
+    #   内部结构与高阶引力尚未独立核验——0009 文首披露）
+    k2_over_q: 7.0e-8             # 弱耗散 P-B 包（k₂≈0.35, Q≈5×10⁶；2026-09-08 裁决）。
+    #   引擎派生量（Nacrea 外迁、拉普拉斯半径、自转进动）由 system_catalog 计算。
+    #   定版 CTL 参考 k2tau=6.043×10⁻¹² yr（恒星潮汐；与 k₂/Q 映射约定独立）
+    c_over_mr2: 0.26              # 主惯量系数（26-10-11 定版成熟态；类木行星 Darwin–Radau 同级）
+
+  # ---- 行星 IV：沧星（共振链 2:1） ----
+  - id: planet_boreal
+    name: "沧星 · Boreal"
+    body_type: "planet"
+    description:
+      surface: "水冰凝结线附近，H₂-He 大气富含水冰云与氨冰云，淡蓝色外观"
+
+  # ---- 行星 V：霰星（共振链 4:1） ----
+  - id: planet_glacis
+    name: "霰星 · Glacis"
+    body_type: "planet"
+    description:
+      surface: "冰巨星，H₂-He 大气富含 CH₄，深青色；墟带内缘的雕刻者"
+
+  # ---- 行星 VI：藩星（散射遗孤） ----
+  - id: planet_sentinel
+    name: "藩星 · Sentinel"
+    body_type: "planet"
+    description:
+      surface: "远轨道冰质散射体，近日点 3.12 AU / 远日点 4.48 AU，保留原行星盘外层原始冰质成分；墟带外缘雕刻者，自带稳定特洛伊「伴行营」"
+
+  # ---- 墟带矮行星（2026-09-28 新增；群体见墟带 design-note） ----
+  - id: dwarf_relic
+    name: "璞星 · Relic"
+    body_type: "dwarf_planet"
+    mass_earth: 5.03e-4           # D≈1500 km，ρ≈1.7 g/cm³（冰岩分异）
+    radius_km: 750
+    rotation_period_days: 0.479   # ~11.5 h（未潮汐演化）
+    axial_tilt_deg: 8.0
+    albedo: 0.10                  # 托林压暗的原始表面
+    description:
+      surface: "墟带主带最大天体（未琢之玉）：散射期以来未经加工的原始冰岩分异体，托林深染；位于 Glacis 2:1 与 5:2 共振之间的干净窗"
+
+  - id: dwarf_rime
+    name: "皚星 · Rime"
+    body_type: "dwarf_planet"
+    mass_earth: 1.87e-3           # D≈2200 km，ρ≈2.0 g/cm³
+    radius_km: 1100
+    rotation_period_days: 0.621   # ~14.9 h
+    axial_tilt_deg: 12.0
+    albedo: 0.55                  # CO₂/H₂O 霜（56–76 K 冷俘新鲜表面）
+    description:
+      surface: "外散射盘过渡带的亮霜巨体：q=4.70 AU 略出 Sentinel 远日点，Gyr 级寿命但属缓慢加工中的暂现种群；高反照 CO₂/H₂O 霜面"
+
+  - id: dwarf_russet
+    name: "赭星 · Russet"
+    body_type: "dwarf_planet"
+    mass_earth: 3.08e-4           # D≈1300 km，ρ≈1.6 g/cm³
+    radius_km: 650
+    rotation_period_days: 0.408   # ~9.8 h
+    axial_tilt_deg: 20.0
+    albedo: 0.08                  # 深红托林（Gyr 辐照）
+    description:
+      surface: "深外缘红褐色化石（e=0.60，远日点 20.7 AU / 36 K）：Gyr 级辐照的深红托林表面；N₂·CH₄ 霜在远日点凝覆、近日点侧升华迁移——随轨道相位往返的季节性霜迁"
+
+  # ---- 宜居卫星：Nacrea（珠母星） ----
+  - id: satellite_nacrea
+    name: "珠母星 · Nacrea"
+    body_type: "natural_satellite"
+    j2: 0.0008                    # 永久形状 J₂（0014 定案）；高于流体静力平衡值，需冻结隆起之类的形状保存
+    #   机制（月球化石 J₂ 约 2×10⁻⁴、火星约 2×10⁻³ 为参照），模型未单独建模，见 0014 §8
+    c_over_mr2: 0.33              # 惯量系数 C/MR²（26-10-11 定版成熟态）
+    k2_over_q: 4.5e-4             # k₂=0.20, Q≈445（0014 定案的 CTL 0.45 倍在对数上平分给 k₂ 与 Q；
+    #   Q 的依据是 3.138 d 潮周期远离洋盆共振、固体本体耗散为主，陆架耗散为次，岩质 Q
+    #   文献带 100–500 内，辩护全文 physical_params.md / tidal_effects.md）。τ_e≈9 Myr ≪ 系统年龄。
+    #   CTL 时滞 k2tau = 6.16×10⁻⁷ yr（参考值 1.368×10⁻⁶ yr 的 0.45 倍）——k₂/Q 仅在 n_ref
+    #   约定下与 CTL 映射；潮汐热流的长期统计见 0014 §2。
+    love_k2: 0.20                 # 洛夫数 k₂（比地球的 0.30 略刚，岩质行星常见 0.15–0.35）
+    love_h2: 0.40                 # 洛夫数 h₂（与 k₂ 等比例下调，h₂/k₂ 保持地球的约 2）
+    description:
+      surface: "宜居卫星，表面约 70% 被海洋覆盖。潮汐加热驱动板块构造与碳-硅酸盐循环，是长期气候稳定的能量来源。"
+
+  # ---- 逆行捕获卫：Cadence（韵珠，Europa 个头，P≈6.54 d） ----
+  - id: satellite_cadence
+    name: "韵珠星 · Cadence"
+    body_type: "natural_satellite"
+    description:
+      surface: "韵珠是一颗逆行捕获的岩质卫星，半径约 1437 公里。表面因托林沉积、长期辐照与等离子体溅射而呈红褐色并显著暗化；深部冰层在自身隔热下长期保留。它的长期摄动是维持珠母星潮汐加热（进而维持板块构造）的主要泵浦源之一。从珠母星看，近合时是一颗约 22 角分宽（0.69 倍满月）、亮度约本地满月三分之一（视星等 −11.5）的暗红巨珠，稳居夜空第二；其偏心率带温和，火山活动总体处于间歇期，与珠母星的文明长期相伴。"
+
+  # ---- 逆行捕获卫：Vigil（守珠，Charon 级，P≈11.8 d） ----
+  - id: satellite_vigil
+    name: "守珠星 · Vigil"
+    body_type: "natural_satellite"
+    description:
+      surface: "守珠是一颗冰岩质捕获卫星，半径 615 公里，表面年龄约 50 亿年，覆盖着辐照处理过的结晶水冰与托林斑块，呈中灰微蓝色。它位于内迁构型（约 0.37 个希尔半径）处；从珠母星看，近合时是视直径约 4.1 角分、视星等约 −8.8 的亮珠。它的自转周期随轨道偏心率摆动在 9.0–11.1 天之间漂移，从珠母星测光变曲线即可察觉。它的轨道距离长期有界，与珠母星的文明长久相伴。"
+
+  # ---- Crucible 捕获小卫星 ----
+  - id: satellite_cinder
+    name: "焦砾星 · Cinder"        # 鼎卫一
+    body_type: "natural_satellite"
+    description:
+      surface: "捕获小卫星，暗色不规则岩体"
+
+  # ---- Boreal 卫星链 ----
+  - id: satellite_frostine
+    name: "凝冰星 · Frostine"      # 沧卫一
+    body_type: "natural_satellite"
+    description:
+      surface: "冰质规则卫星，Boreal 卫星链最内环；潮汐加热维持全球冰下海洋"
+
+  - id: satellite_umbra
+    name: "玄冰星 · Umbra"         # 沧卫二
+    body_type: "natural_satellite"
+    k2_over_q: 2.5e-3               # 冰壳口径（受迫地板 e≈0.003 → 潮汐加热 ~0.02–0.13 W/m²）
+    description:
+      surface: "沧星卫星链中最大的一颗（半径约 4800 公里），也是系统内最重要的潜在宜居世界：温和的潮汐加热与内部放射性热流在全球冰壳之下长期维持着液态水海洋，表面散布弱活动的冰火山与古老的冰裂谷遗迹；表层带有晚期散射期陨击带来的矿物与有机物沉积，并拥有微弱的自身磁场。凭借稳定的环境、丰富的水与地热梯度，它是文明第二基地计划的首选目标；随着冰壳与海洋在数十亿年间持续演化，遥远未来也可能成为生命与定居的候选环境。"
+
+  - id: satellite_sleet
+    name: "霜冰星 · Sleet"         # 沧卫三
+    body_type: "natural_satellite"
+    description:
+      surface: "最外规则卫星，密布陨石坑"
+
+  # ---- Glacis 卫星 — 规则内卫星 + 逆行捕获卫 ----
+  - id: satellite_shard
+    name: "玄石星 · Shard"         # 霰卫一
+    body_type: "natural_satellite"
+    description:
+      surface: "规则内卫星，冰岩混合"
+
+  - id: satellite_rogue
+    name: "逆石星 · Rogue"         # 霰卫二
+    body_type: "natural_satellite"
+    description:
+      surface: "逆行捕获卫星，轨道扁；远距离，未来可能碎裂"
+
+  # ---- Sentinel 不规则捕获群 ----
+  - id: satellite_vagrant
+    name: "近客星 · Vagrant"       # 藩卫一
+    body_type: "natural_satellite"
+    description:
+      surface: "最大的一颗不规则捕获卫星"
+
+  - id: satellite_guest
+    name: "远客星 · Guest"         # 藩卫二
+    body_type: "natural_satellite"
+    description:
+      surface: "高倾角、高偏心的逆行不规则卫星"

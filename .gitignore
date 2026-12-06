@@ -1,0 +1,16 @@
+# Derived build products — regenerate with Dreamulator.
+*/maps/
+*/canvases/
+*/packs/
+*/simulations/
+*/experiments/climate/
+*/branches/*/maps/
+*/layers/*/derived/
+*/branches/*/layers/*/derived/
+*/build_profile.json
+*/_cache/
+**/__pycache__/
+*.pyc
+*.log
+*.tmp
+.DS_Store
