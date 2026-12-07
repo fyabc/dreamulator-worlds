@@ -1,5 +1,5 @@
 {
-  "source_nc": "<gcm-workdir>/runs/t42-dt20-20261104/cold_712/MOST.00000.nc",
+  "source_nc": "<gcm-workdir>/runs/nacrea-p0p4-t42-712/model/MOST.00000.recovered.nc",
   "tail_years": 5.0,
   "grid": [
     64,
@@ -8,95 +8,115 @@
   "phase_origin": "northern vernal equinox (fitted from zdec)",
   "lapse_k_per_m": 0.0065,
   "precipitation_basis": "mm per Earth year (365.25/12 days per month)",
-  "precipitation_source": {
-    "source_run_id": "t42-dt20-20261104/cold_712",
-    "source_nc_sha256": "eb116840084a989313a36bc2264c9a27de43fb5630104e8b7618e82aee61199a",
-    "source_manifest_sha256": "2b81530271a701139eab0dd91e8aee13d08c4ea16e75c85a72716a3cb66b696d",
-    "tail_records": 60,
-    "phase_counts": [
-      5,
-      5,
-      4,
-      6,
-      4,
-      4,
-      6,
-      6,
-      4,
-      5,
-      6,
-      5
-    ],
-    "source_component_sum_max_error_mm": 2.072961797239259e-05,
-    "format": "native-precipitation-v1",
-    "components": [
-      "prl",
-      "prc"
-    ],
-    "basis": "mm per reference month (365.25/12 days)",
-    "spacing_km": 50.0,
-    "radius_km": 6816.97,
-    "area_ledger": "complete Gaussian parent partition, including land and sea",
-    "sampling": "spherical area mean over reconstructed CVT cells",
-    "terrain_refinement": {
-      "method_version": "terrain-exposure-increment-v1",
-      "epistemic_class": "empirical terrain exposure with conservative allocation",
-      "search_km": 300.0,
-      "integration_spacing_km": 50.0,
-      "step_acceleration": 1.5,
-      "directions": 32,
-      "terrain_response": "fine/native exposure ratio",
-      "wind_weighting": "native large-scale precipitation at each weather state",
-      "refined_component": "prl",
-      "convective_component": "retained long-term spatial prior and native quota",
-      "baseline_sha256": "c8c39b4861ab993fbc6b0fd831ea31680359d424f0ae77a93817e571823dae36",
-      "weather_sha256": "78632c23a0bbfa742778c2fe9707a6f0d9430c8b45d26170e425ce932fea7100",
-      "source_mesh_sha256": "421a4c7f4058165b6baebd23149d9b082228a3fcb0b3d09b97c8505a52fce676",
-      "weather_frames": 6750,
-      "phase_counts": [
-        519,
-        449,
-        449,
-        542,
-        599,
-        599,
-        599,
-        599,
-        599,
-        599,
-        599,
-        598
-      ],
-      "step_minutes": 20.0,
-      "fine_terrain_sampling": "nearest geological CVT elevation, sea level on ocean",
-      "native_terrain_sampling": "bilinear GCM surface geopotential divided by gravity"
-    },
-    "weather_response": "rain-weighted terrain-exposure increment on prl",
-    "target_coverage": {
-      "format": "cvt-precipitation-area-v1",
-      "coordinate_sha256": "33b8828f25a4d62d28c4a1987d79bd92bb80d63358215d88fefefafe344ae16a",
-      "native_geometry": [
-        64,
-        128,
-        6816.97,
-        50.0
-      ],
-      "max_raw_target_area_relative_error": 6.63306279125031e-07,
-      "max_overlap_change_relative": 1.9999626957317312e-06,
-      "max_raw_source_parent_area_relative_error": 1.9099914289268838e-07,
-      "max_source_column_relative_correction": 1.2218209288761273e-06,
-      "max_final_target_area_relative_error": 8.050584752172796e-07,
-      "max_edge_subdivisions": 1024,
-      "sampling": "spherical area mean over reconstructed CVT cells",
-      "target_area_array": "reference_geometry.precipitation_area_km2",
-      "area_correction": "native integration-cell columns normalized after geometry checks"
-    }
-  },
   "wind_source": "ua/va lowest model level",
   "slp_smoothing": "Hoskins spectral filter, 0.1 at n = 21",
   "sea_level_m": 0.0,
   "cloud_levels": "ISCCP pressure levels (440/680 hPa), random overlap within a level; total = model clt",
+  "run_id": "nacrea-p0p4-t42-712",
+  "native_netcdf_sha256": "9651988c00c7110d53520a9033ca008c70ef478f505b670d42af8d7528c63ce7",
+  "terrain_truth_sha256": "16cb47870e14fc12eefc96d1cff6a8a07daea07df36fcbc46f40ee6523409aeb",
+  "source_geological_mesh_sha256": "78e829c0f36905ecce506740e1090070b8d58dacd4a0a88cbe7f61d64afe9f92",
+  "pco2_ppm": 711.4934166873187,
+  "precipitation_mapping": "native monthly GCM precipitation via standard CVT projection",
+  "stability": {
+    "record_count": 360,
+    "phase_counts": [
+      4,
+      5,
+      6,
+      4,
+      6,
+      5,
+      3,
+      5,
+      7,
+      4,
+      4,
+      7
+    ],
+    "drift": {
+      "air_temperature_c": {
+        "previous_5_output_years": 12.926823410249584,
+        "last_5_output_years": 13.033379245481179,
+        "difference": 0.10655583523159429,
+        "last_10_output_year_series": [
+          12.886202278673869,
+          12.82049297418862,
+          12.920408995519034,
+          12.959028642928166,
+          13.157946647143277,
+          12.929901817506368,
+          12.946411632218215,
+          13.074241001581393,
+          13.03560902549395,
+          13.182033020201695
+        ],
+        "trend_per_output_year": 0.02831244364504728
+      },
+      "sea_ice_percent_of_planet": {
+        "previous_5_output_years": 8.74764882416524,
+        "last_5_output_years": 8.745932480156098,
+        "difference": -0.0017163440091430004,
+        "last_10_output_year_series": [
+          8.828709049950897,
+          8.844385127881417,
+          8.707322088026912,
+          8.727580906056266,
+          8.632410033830581,
+          8.726220735951875,
+          8.731445219220513,
+          8.772866811777304,
+          8.759829162925703,
+          8.743202580638668
+        ],
+        "trend_per_output_year": -0.005626198291721326
+      },
+      "toa_net_radiation_w_m2": {
+        "previous_5_output_years": -0.3499126954905533,
+        "last_5_output_years": -0.31061559650051296,
+        "difference": 0.03929709899004036,
+        "last_10_output_year_series": [
+          1.8505055305658786,
+          0.9094668463910173,
+          -1.7956941914969127,
+          -0.6632611004180893,
+          1.1116871027838096,
+          -0.030616497010141092,
+          -2.3654587414794572,
+          -0.250537333943648,
+          2.054372110442607,
+          0.21477664053403997
+        ],
+        "trend_per_output_year": -0.03169900240689187
+      }
+    },
+    "native_netcdf_sha256": "9651988c00c7110d53520a9033ca008c70ef478f505b670d42af8d7528c63ce7",
+    "terrain_truth_sha256": "16cb47870e14fc12eefc96d1cff6a8a07daea07df36fcbc46f40ee6523409aeb"
+  },
   "run_manifest": {
+    "params": {
+      "radius": 1.07,
+      "gravity": 10.278609485544589,
+      "rotationperiod": 3.1336,
+      "obliquity": 19.9,
+      "eccentricity": 0.06786252,
+      "flux": 1254.8535066078023,
+      "year": 99.81959208267338,
+      "pressure": 1.013971434,
+      "startemp": 4365.0,
+      "pn2": 0.7903907328029999,
+      "po2": 0.21283260399659998,
+      "par": 0.01013971434,
+      "pco2": 0.000721434,
+      "lonvernaleq": 262.67774399999996,
+      "fixedorbit": true,
+      "extras": {
+        "twobandalbedo": true,
+        "physicsfilter": "gp|exp|sp",
+        "timestep": 20
+      },
+      "warnings": []
+    },
     "configure_kwargs": {
       "radius": 1.07,
       "gravity": 10.278609485544589,
@@ -110,7 +130,6 @@
       "twobandalbedo": true,
       "physicsfilter": "gp|exp|sp",
       "timestep": 20,
-      "restartfile": "<gcm-workdir>/runs/t42-refresh-20261028-v2/cold_712/MOST_REST.00000",
       "startemp": 4365.0,
       "lonvernaleq": 262.67774399999996,
       "pN2": 0.7903907328029999,
@@ -119,24 +138,23 @@
       "pCO2": 0.000721434
     },
     "input_paths": {
-      "planets": "data/worlds/nacrea/layers/geological/input/planets.yaml",
-      "stellar": "data/worlds/nacrea/layers/astronomy/input/stellar.yaml",
-      "restart_seed": "<gcm-workdir>/runs/t42-refresh-20261028-v2/cold_712/MOST_REST.00000",
-      "landmap": "<gcm-workdir>/surf/refresh-20261028-v2/nacrea_N064_surf_0172.sra",
-      "topomap": "<gcm-workdir>/surf/refresh-20261028-v2/nacrea_N064_surf_0129.sra"
+      "planets": "nacrea/layers/geological/input/planets.yaml",
+      "stellar": "nacrea/layers/astronomy/input/stellar.yaml",
+      "landmap": "inputs/nacrea_N064_surf_0172.sra",
+      "topomap": "inputs/nacrea_N064_surf_0129.sra"
     },
     "input_hashes": {
-      "planets": "2f28bc834ba5fbb6baa727fe08706fdbe8f727c6b59f592ec09f1d4c0a638178",
-      "stellar": "54fa02f557227289e480ac1ed85ff7978059a842db9c0979026abe35a9885ba9",
-      "restart_seed": "27ecf09f2af6237155e644501e73165ddedf4cfbaf46393c1353750df2b68f60",
-      "landmap": "54bb2f688de88e5aeeb26e2bcb0902b39f8646b0d355f878ee40b834322b9b2e",
-      "topomap": "aeabe630e3e6250b0f3a98fd921c58ba75b594cc62b1ff9e8ae176d011f07dc9"
+      "planets": "5efdcaafae96b82bb0f16d908ff9da916eac3d3354fb2e94fbf06493968f1513",
+      "stellar": "9604642ac8a2e8dbcc0cccd87104233bed6abdbee61d2192cf8fb300e9fcd944",
+      "landmap": "5a7ef607f657492b6f9142e57a95d37d445d1dead4485c905d6f9d6f98a85d80",
+      "topomap": "02164bbb5b3179fb3a9775902231b1957d46173c1ee5c3428539cf0e2b0ffd3a"
     },
     "model_options": {
       "years": 30,
       "resolution": "T42",
       "layers": 10,
       "ncpus": 16,
+      "seed": 1,
       "aquaplanet": false,
       "topography": true,
       "namelist_overrides": {
@@ -161,23 +179,61 @@
         },
         "executable_sha256": "4cf71acf088b69703c4831b88acdce705705be7969d52d507f8cd488938a9cd7"
       },
-      "seed": 1,
-      "wall_seconds": 16247.7
+      "integration_software_ref": "f21a48b7",
+      "postprocessing_recovery": {
+        "raw_sha256": "134eeb7490504448845a8fc5bd602a326a5520589544e74b9f5260f53980acd7",
+        "records": 360,
+        "variables": [
+          "lat",
+          "lon",
+          "time",
+          "lev",
+          "levp",
+          "nu",
+          "lambda",
+          "zdec",
+          "rdist",
+          "rasc",
+          "tas",
+          "ta",
+          "ua",
+          "va",
+          "hus",
+          "ps",
+          "psl",
+          "lsm",
+          "sg",
+          "ts",
+          "tso",
+          "pr",
+          "prl",
+          "prc",
+          "evap",
+          "sic",
+          "sit",
+          "cl",
+          "clt",
+          "ntr",
+          "nbr",
+          "rst",
+          "rlut"
+        ],
+        "source_status": "HDF writer failed on auxiliary maximum temperature",
+        "method": "copied complete finite fields, checked every retained value"
+      }
     },
-    "command": "python scripts/climate/gcm/run_exoplasim.py --world data/worlds/nacrea --planet satellite_nacrea --resolution T42 --ncpus 16 --layers 10 --years 30 --greenhouse-mode pco2 --pco2-bar 0.000721434 --landmap <gcm-workdir>/surf/refresh-20261028-v2/nacrea_N064_surf_0172.sra --topomap <gcm-workdir>/surf/refresh-20261028-v2/nacrea_N064_surf_0129.sra --restart <gcm-workdir>/runs/t42-refresh-20261028-v2/cold_712/MOST_REST.00000 --configure '{\"twobandalbedo\": true, \"physicsfilter\": \"gp|exp|sp\", \"timestep\": 20}' --namelist '{\"NHDIFF@oceanmod_namelist\": \"1\", \"HDIFFK@oceanmod_namelist\": \"1.0E4\"}' --no-plot --workdir <gcm-workdir>/runs/t42-dt20-20261104/cold_712",
-    "code_version": "v1.1.0-220-g7f27433c2d5e-dirty",
+    "command": "nacrea-p0p4-t42-712/inputs/launch.sh",
+    "code_version": "6e27537e5a29",
     "versions": {
       "python": "3.12.3",
       "exoplasim": "3.4.2",
       "platform": "Linux-5.10.134-19.103.al8.x86_64-x86_64-with-glibc2.39"
     },
-    "created_utc": "2026-11-03T23:40:23Z"
+    "created_utc": "2026-12-07T23:21:40Z"
   },
-  "pco2_ppm": 711.5,
-  "code_commit": "v1.1.0-223-ga00b124896ba-dirty",
   "file": "gcm_fields.msgpack.gz",
-  "sha256": "2ca8b78f18bad0c9790a8ed8225523cedc657984444599ea80002f3e9ad4db27",
+  "sha256": "05e6a3f1d23198c3442a658c51d3de7977f283d2efd4d9c3e84143ac25fbc468",
   "num_cells": 200000,
-  "mesh_fingerprint": "1ce399d135dfdd84d2d09ff1e6f284e780b27f6608660dc16fe72a0dcc4f246e",
+  "mesh_fingerprint": "d129cdbe1d922bd610644fd40d898893c18254a4c7bc103a4dea4fbbf421f3ff",
   "format_version": 2
 }

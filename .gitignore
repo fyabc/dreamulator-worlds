@@ -14,3 +14,6 @@
 *.log
 *.tmp
 .DS_Store
+
+# Fixed GCM data is delivered beside Git.
+/nacrea/branches/gcm-t42-712/layers/climate/input/gcm_fields.msgpack.gz
