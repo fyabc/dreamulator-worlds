@@ -1,5 +1,5 @@
 {
-  "source_nc": "<gcm-workdir>/runs/nacrea-p0p4-t42-712/model/MOST.00000.recovered.nc",
+  "source_nc": "<gcm-workdir>/runs/nacrea-p0p4-t42-712/continuation-20y/model/MOST.00000.nc",
   "tail_years": 5.0,
   "grid": [
     64,
@@ -12,86 +12,149 @@
   "slp_smoothing": "Hoskins spectral filter, 0.1 at n = 21",
   "sea_level_m": 0.0,
   "cloud_levels": "ISCCP pressure levels (440/680 hPa), random overlap within a level; total = model clt",
-  "run_id": "nacrea-p0p4-t42-712",
-  "native_netcdf_sha256": "9651988c00c7110d53520a9033ca008c70ef478f505b670d42af8d7528c63ce7",
+  "run_id": "nacrea-p0p4-t42-712/continuation-20y",
+  "native_netcdf_sha256": "ee4e3eedebc73ce5b843cf8c440198199f4a37a45b418548a129b4acc4eafc89",
   "terrain_truth_sha256": "16cb47870e14fc12eefc96d1cff6a8a07daea07df36fcbc46f40ee6523409aeb",
   "source_geological_mesh_sha256": "78e829c0f36905ecce506740e1090070b8d58dacd4a0a88cbe7f61d64afe9f92",
   "pco2_ppm": 711.4934166873187,
   "precipitation_mapping": "native monthly GCM precipitation via standard CVT projection",
   "stability": {
-    "record_count": 360,
+    "adopted": true,
+    "reason": "Author approved the year-50 climate for the canon branch",
+    "total_model_years": 50,
+    "projection_model_years": [
+      46,
+      50
+    ],
+    "projection_month_records": 60,
+    "all_records": 600,
+    "native_energy_balance_passed": false,
     "phase_counts": [
-      4,
-      5,
-      6,
-      4,
-      6,
-      5,
-      3,
-      5,
       7,
       4,
+      5,
+      6,
       4,
-      7
+      5,
+      7,
+      3,
+      3,
+      8,
+      4,
+      4
     ],
-    "drift": {
-      "air_temperature_c": {
-        "previous_5_output_years": 12.926823410249584,
-        "last_5_output_years": 13.033379245481179,
-        "difference": 0.10655583523159429,
-        "last_10_output_year_series": [
-          12.886202278673869,
-          12.82049297418862,
-          12.920408995519034,
-          12.959028642928166,
-          13.157946647143277,
-          12.929901817506368,
-          12.946411632218215,
-          13.074241001581393,
-          13.03560902549395,
-          13.182033020201695
-        ],
-        "trend_per_output_year": 0.02831244364504728
+    "monthly_statistics": {
+      "temperature_c": {
+        "21-25": {
+          "calendar_record_mean": 12.94881590769058,
+          "equal_orbital_phase_mean": 12.926823410249575
+        },
+        "26-30": {
+          "calendar_record_mean": 13.033639299400326,
+          "equal_orbital_phase_mean": 13.033379245481179
+        },
+        "31-35": {
+          "calendar_record_mean": 13.105696675046579,
+          "equal_orbital_phase_mean": 13.126192007417231
+        },
+        "36-40": {
+          "calendar_record_mean": 13.049884585446602,
+          "equal_orbital_phase_mean": 13.060031610120278
+        },
+        "41-45": {
+          "calendar_record_mean": 13.055861811914342,
+          "equal_orbital_phase_mean": 13.037058902831708
+        },
+        "46-50": {
+          "calendar_record_mean": 13.08683611388626,
+          "equal_orbital_phase_mean": 13.08565175137007
+        },
+        "last_10_year_linear_slope": -0.0030270853916694288
       },
       "sea_ice_percent_of_planet": {
-        "previous_5_output_years": 8.74764882416524,
-        "last_5_output_years": 8.745932480156098,
-        "difference": -0.0017163440091430004,
-        "last_10_output_year_series": [
-          8.828709049950897,
-          8.844385127881417,
-          8.707322088026912,
-          8.727580906056266,
-          8.632410033830581,
-          8.726220735951875,
-          8.731445219220513,
-          8.772866811777304,
-          8.759829162925703,
-          8.743202580638668
-        ],
-        "trend_per_output_year": -0.005626198291721326
+        "21-25": {
+          "calendar_record_mean": 8.748081441149212,
+          "equal_orbital_phase_mean": 8.747648824165237
+        },
+        "26-30": {
+          "calendar_record_mean": 8.746712902102809,
+          "equal_orbital_phase_mean": 8.745932480156094
+        },
+        "31-35": {
+          "calendar_record_mean": 8.569774752520143,
+          "equal_orbital_phase_mean": 8.56944691538382
+        },
+        "36-40": {
+          "calendar_record_mean": 8.613396176946878,
+          "equal_orbital_phase_mean": 8.6104301964265
+        },
+        "41-45": {
+          "calendar_record_mean": 8.726191688522078,
+          "equal_orbital_phase_mean": 8.729347285761918
+        },
+        "46-50": {
+          "calendar_record_mean": 8.637670731822253,
+          "equal_orbital_phase_mean": 8.640730510029686
+        },
+        "last_10_year_linear_slope": -0.013755365359275665
       },
       "toa_net_radiation_w_m2": {
-        "previous_5_output_years": -0.3499126954905533,
-        "last_5_output_years": -0.31061559650051296,
-        "difference": 0.03929709899004036,
-        "last_10_output_year_series": [
-          1.8505055305658786,
-          0.9094668463910173,
-          -1.7956941914969127,
-          -0.6632611004180893,
-          1.1116871027838096,
-          -0.030616497010141092,
-          -2.3654587414794572,
-          -0.250537333943648,
-          2.054372110442607,
-          0.21477664053403997
-        ],
-        "trend_per_output_year": -0.03169900240689187
+        "21-25": {
+          "calendar_record_mean": 0.28254083756514226,
+          "equal_orbital_phase_mean": -0.3499126954905523
+        },
+        "26-30": {
+          "calendar_record_mean": -0.07549276429131944,
+          "equal_orbital_phase_mean": -0.3106155965005127
+        },
+        "31-35": {
+          "calendar_record_mean": -0.5232241584693873,
+          "equal_orbital_phase_mean": -0.1791767976607753
+        },
+        "36-40": {
+          "calendar_record_mean": -0.512329313235231,
+          "equal_orbital_phase_mean": -0.03615535489096455
+        },
+        "41-45": {
+          "calendar_record_mean": -0.1509764601461257,
+          "equal_orbital_phase_mean": -0.3052150596447321
+        },
+        "46-50": {
+          "calendar_record_mean": -0.16163968336465329,
+          "equal_orbital_phase_mean": -0.6288960702542589
+        },
+        "last_10_year_linear_slope": -0.022777989256693252
+      },
+      "surface_net_flux_w_m2": {
+        "31-35": {
+          "calendar_record_mean": -0.18976275738705642,
+          "equal_orbital_phase_mean": 0.09250019108655883
+        },
+        "36-40": {
+          "calendar_record_mean": -0.0963280167084263,
+          "equal_orbital_phase_mean": 0.22835321876525794
+        },
+        "41-45": {
+          "calendar_record_mean": 0.12471430386249568,
+          "equal_orbital_phase_mean": 0.04630889771781247
+        },
+        "46-50": {
+          "calendar_record_mean": 0.0818498289130775,
+          "equal_orbital_phase_mean": -0.26227192760929596
+        },
+        "last_10_year_linear_slope": -0.00828160576196209
       }
     },
-    "native_netcdf_sha256": "9651988c00c7110d53520a9033ca008c70ef478f505b670d42af8d7528c63ce7",
-    "terrain_truth_sha256": "16cb47870e14fc12eefc96d1cff6a8a07daea07df36fcbc46f40ee6523409aeb"
+    "energy_drift_w_m2_per_model_year": [
+      0.02076681366577267,
+      0.034444002160437116
+    ],
+    "energy_drift_limit_w_m2_per_model_year": 0.0005,
+    "native_netcdf_sha256": "ee4e3eedebc73ce5b843cf8c440198199f4a37a45b418548a129b4acc4eafc89",
+    "terrain_truth_sha256": "16cb47870e14fc12eefc96d1cff6a8a07daea07df36fcbc46f40ee6523409aeb",
+    "restart_step": 816750,
+    "final_step": 1356750,
+    "final_restart_sha256": "5c84c1fedc50ea8ee3b776c3effb0ffc76bed9104a7e5d451df4773eeb61b772"
   },
   "run_manifest": {
     "params": {
@@ -113,7 +176,8 @@
       "extras": {
         "twobandalbedo": true,
         "physicsfilter": "gp|exp|sp",
-        "timestep": 20
+        "timestep": 20,
+        "restartfile": "<gcm-workdir>/runs/nacrea-p0p4-t42-712/model/MOST_REST.00000"
       },
       "warnings": []
     },
@@ -130,6 +194,7 @@
       "twobandalbedo": true,
       "physicsfilter": "gp|exp|sp",
       "timestep": 20,
+      "restartfile": "<gcm-workdir>/runs/nacrea-p0p4-t42-712/model/MOST_REST.00000",
       "startemp": 4365.0,
       "lonvernaleq": 262.67774399999996,
       "pN2": 0.7903907328029999,
@@ -140,21 +205,22 @@
     "input_paths": {
       "planets": "nacrea/layers/geological/input/planets.yaml",
       "stellar": "nacrea/layers/astronomy/input/stellar.yaml",
+      "restart_seed": "<gcm-workdir>/runs/nacrea-p0p4-t42-712/model/MOST_REST.00000",
       "landmap": "inputs/nacrea_N064_surf_0172.sra",
       "topomap": "inputs/nacrea_N064_surf_0129.sra"
     },
     "input_hashes": {
       "planets": "5efdcaafae96b82bb0f16d908ff9da916eac3d3354fb2e94fbf06493968f1513",
       "stellar": "9604642ac8a2e8dbcc0cccd87104233bed6abdbee61d2192cf8fb300e9fcd944",
+      "restart_seed": "ddcd25d5b9de4d327e2baa60d161439d707138b11aed04ec9bbf3b2bfb377371",
       "landmap": "5a7ef607f657492b6f9142e57a95d37d445d1dead4485c905d6f9d6f98a85d80",
       "topomap": "02164bbb5b3179fb3a9775902231b1957d46173c1ee5c3428539cf0e2b0ffd3a"
     },
     "model_options": {
-      "years": 30,
+      "years": 20,
       "resolution": "T42",
       "layers": 10,
       "ncpus": 16,
-      "seed": 1,
       "aquaplanet": false,
       "topography": true,
       "namelist_overrides": {
@@ -179,60 +245,20 @@
         },
         "executable_sha256": "4cf71acf088b69703c4831b88acdce705705be7969d52d507f8cd488938a9cd7"
       },
-      "integration_software_ref": "f21a48b7",
-      "postprocessing_recovery": {
-        "raw_sha256": "134eeb7490504448845a8fc5bd602a326a5520589544e74b9f5260f53980acd7",
-        "records": 360,
-        "variables": [
-          "lat",
-          "lon",
-          "time",
-          "lev",
-          "levp",
-          "nu",
-          "lambda",
-          "zdec",
-          "rdist",
-          "rasc",
-          "tas",
-          "ta",
-          "ua",
-          "va",
-          "hus",
-          "ps",
-          "psl",
-          "lsm",
-          "sg",
-          "ts",
-          "tso",
-          "pr",
-          "prl",
-          "prc",
-          "evap",
-          "sic",
-          "sit",
-          "cl",
-          "clt",
-          "ntr",
-          "nbr",
-          "rst",
-          "rlut"
-        ],
-        "source_status": "HDF writer failed on auxiliary maximum temperature",
-        "method": "copied complete finite fields, checked every retained value"
-      }
+      "seed": 1,
+      "wall_seconds": 10249.6
     },
-    "command": "nacrea-p0p4-t42-712/inputs/launch.sh",
+    "command": "nacrea-p0p4-t42-712/continuation-20y/run_continuation.py",
     "code_version": "6e27537e5a29",
     "versions": {
       "python": "3.12.3",
       "exoplasim": "3.4.2",
       "platform": "Linux-5.10.134-19.103.al8.x86_64-x86_64-with-glibc2.39"
     },
-    "created_utc": "2026-12-07T23:21:40Z"
+    "created_utc": "2026-12-08T09:12:53Z"
   },
   "file": "gcm_fields.msgpack.gz",
-  "sha256": "05e6a3f1d23198c3442a658c51d3de7977f283d2efd4d9c3e84143ac25fbc468",
+  "sha256": "fe333b988802b1bd2e5fef6c3e4b9f7b21d7358f072d51608cf4536d0c9a8297",
   "num_cells": 200000,
   "mesh_fingerprint": "d129cdbe1d922bd610644fd40d898893c18254a4c7bc103a4dea4fbbf421f3ff",
   "format_version": 2
